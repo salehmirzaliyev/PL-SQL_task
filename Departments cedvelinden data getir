@@ -1,6 +1,7 @@
--------------------------------------------------------------task 3-------------------------------------------
+-------------------------------------------------------------şərt-------------------------------------------
 /*Block yazilir, muvafiq deyishene verilen qiymete gore Departments cedvelinden department_id-sine
 gore department name ve location id-ni output edir.*/
+-------------------------------------------------------------1-ci üsul-------------------------------------------
 declare
 v_id departments.department_id%type;
 v_dept_name departments.department_name%type;
@@ -14,3 +15,17 @@ dbms_output.put_line('Department name: '||v_dept_name);
 dbms_output.put_line('Location id: '||v_loc_id);
 end;
 /
+-------------------------------------------------------------2-ci üsul-------------------------------------------
+DECLARE
+    v_department_id     departments.department_id%type;
+    v_department_name   departments.department_name%type;
+    v_loc_id            departments.location_id%type;
+BEGIN
+    v_department_id:=30;
+    SELECT department_name, location_id into v_department_name, v_loc_id 
+    FROM departments
+    where department_id=v_department_id;
+    dbms_output.put_line (v_department_name || ' - ' || v_loc_id);
+END;
+/
+-----------------------------------------------------------------------------------------------------------------
