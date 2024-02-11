@@ -1,0 +1,33 @@
+-------------------------------------------------------------şərt-------------------------------------------
+/*Block yazilir, deyishene verilen qiymet esasinda, Countries cedvelinden region_id-ye gore, hemin
+region id-li butun country name-leri vergulle ayrilmish shekilde output etsin.*/
+-------------------------------------------------------------1-ci üsul-------------------------------------------
+declare
+v_value countries.region_id%type;
+v_country varchar2(100);
+begin
+v_value:=&id;
+select listagg(country_name, ', ') within group (order by country_name) 
+into v_country 
+from countries 
+where region_id=v_value;
+dbms_output.put_line('Olkeler: '||v_country);
+end;
+/
+-------------------------------------------------------------2-ci üsul-------------------------------------------
+DECLARE
+ v_reg_id countries.region_id%type :=&Reg_id;
+ v_country VARCHAR2(200);
+ BEGIN
+ select 
+    listagg(country_name,',') within group (order by country_name) 
+    into  
+    v_country
+ from countries
+ where region_id=v_reg_id;
+ 
+ dbms_output.put_line('Region_ID: ' || v_reg_id);
+ dbms_output.put_line('Countries: ' || v_country);
+ end;
+ /
+------------------------------------------------------------------------------------------------------------
