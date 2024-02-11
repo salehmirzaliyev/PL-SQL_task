@@ -1,0 +1,33 @@
+-------------------------------------------------------------şərt-------------------------------------------
+/*Block yazilir, muvafiq deyishene verilen qiymete gore Employees cedvelinden hemin departmentde
+chalishan emekdashlarin minimum ve maksimum emek haqlarini output edir.*/
+-------------------------------------------------------------1-ci üsul-------------------------------------------
+declare
+v_value employees.department_id%type;
+v_min_salary employees.salary%type;
+v_max_salary employees.salary%type;
+begin
+v_value:=&id;
+select min(salary),max(salary) into v_min_salary, v_max_salary 
+from employees 
+where department_id=v_value
+group by department_id;
+dbms_output.put_line('Dep id: '||v_value);
+dbms_output.put_line('Min salary: '||v_min_salary);
+dbms_output.put_line('Max salary: '||v_max_salary);
+end;
+/
+-------------------------------------------------------------2-ci üsul-------------------------------------------
+DECLARE
+ v_salary_min   employees.salary%type;
+ v_salary_max   v_salary_min%type;
+ v_dept_id      employees.department_id%type;
+ begin
+ v_dept_id:=90;
+ select min(salary), max(salary) into v_salary_min, v_salary_max 
+ from employees
+ where department_id=v_dept_id;
+ dbms_output.put_line ('Min salary: ' || v_salary_min);
+ dbms_output.put_line ('Max salary: ' || v_salary_max);
+ end;
+ /
