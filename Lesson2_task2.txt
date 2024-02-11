@@ -1,0 +1,51 @@
+/*Nested blocklar istifade etmekle,
+<<OUTER>> block-da  deyishen gotururuk:
+v_name := 'King';
+v_amount := 24000;
+Salary ilk once capa verilir
+Inner blocklarda:
+A) <<BONUS>>
+v_bonus_percent adli deyishen teyin olunur ve bonus amount hesablanib outer blokdaki v_amounta elave edilir
+
+
+B) <<Kompensasiya>>
+v_komp_percent adli deyishen teyin edilir ve  kompensasiya amount  hesablanib outr blokdaki v_amounta elave edilir
+C) outputda ekrana ihscinin alacagi cem meblegi cap edin
+*/
+
+set serveroutput on
+/
+    
+<<salary>>
+declare
+    v_name      varchar2(30);
+    v_amount    number;
+begin
+    v_name := 'King';
+    v_amount := 24000;
+    dbms_output.put_line(v_name || '''s salary: '||v_amount);
+        <<bonus>>
+        declare
+            v_bonus_percent constant number := 0.15;
+            v_amount number;
+        begin
+            v_amount:=salary.v_amount*v_bonus_percent;
+            dbms_output.put_line(v_name || '''s bonus: '||v_amount);
+            salary.v_amount:=salary.v_amount + v_amount;
+        end;
+       
+        <<kompensasiya>>
+        declare
+            v_komp_percent constant number := 0.25;
+            v_amount number;
+        begin
+            v_amount:=salary.v_amount*v_komp_percent;
+            dbms_output.put_line(v_name || '''s kompensasiya: '||v_amount);
+            salary.v_amount:=salary.v_amount + v_amount;
+        end;
+
+        <<output>>
+        begin
+            dbms_output.put_line(v_name || '''s total salary: '||v_amount);  
+ end;
+end;
