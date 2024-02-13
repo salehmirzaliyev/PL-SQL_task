@@ -1,0 +1,30 @@
+------------------------------------------------------şərt-----------------------------------------------------
+/*Üç dəyişən elan edirik: v_value1 number, v_value2 number, v_maxmin varchar2(3)
+Dəyişənlərə başlanğıc qiymətlər veririk. 
+Əgər v_maxmin dəyişəni 'max' və 'min' qiymətlərindən heç biri deyilsə, o zaman 'sehv malumat daxil edilib' output edin.
+Əgər v_maxmin = 'max' qiymətidirsə, v_value1 , v_value2 dəyişənlərindən qiyməti böyük olanı output edilsin
+Əgər v_maxmin 'min' qiymətidirsə, v_value1 , v_value2 dəyişənlərindən qiyməti kiçik olanı output edilsin.*/
+------------------------------------------------------giriş-----------------------------------------------------
+declare
+v_value1 number:=40;
+v_value2 number:=10;
+v_maxmin varchar2(3):=40;
+begin
+--sehv melumat
+if v_maxmin!=v_value1 and v_maxmin!=v_value2 then 
+dbms_output.put_line('sehv malumat daxil edilib');
+--max value
+elsif (v_value1>v_value2 and v_maxmin=v_value1) or (v_value2>v_value1 and v_maxmin=v_value2) then 
+if v_value1>v_value2 then dbms_output.put_line('max value1: '||v_value1);
+else dbms_output.put_line('max value2: '||v_value2);
+end if;
+--min value
+elsif (v_value1<v_value2 and v_maxmin=v_value1) or (v_value2<v_value1 and v_maxmin=v_value2) then 
+if v_value1<v_value2 then dbms_output.put_line('min value1: '||v_value1);
+else dbms_output.put_line('min value2: '||v_value2);
+end if;
+--beraberlik
+else dbms_output.put_line('butun qiymetler beraberdir!');
+end if;
+end;
+/
