@@ -1,0 +1,14 @@
+------------------------------------------------------Task01-----------------------------------------------------
+/*Dəyişənlər elan edirik: a, b və c 
+Qiymətlər veririk. Sonra yoxlamalıyıq, əgər bu qiymətlər üçbucağın tərəfləri ola bilərsə, “Beli”, ola bilməzsə, “Xeyr” sözü output edilsin.*/
+declare
+a number:=6;
+b number:=12;
+c number:=5;
+begin
+if (a+b>c and abs(a-b)<c) or (a+c>b and abs(a-c)<b) or (b+c>a and abs(b-c)<a)
+then dbms_output.put_line('beli');
+else dbms_output.put_line('xeyr');
+end if;
+end;
+/
