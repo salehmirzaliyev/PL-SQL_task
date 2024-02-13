@@ -1,0 +1,19 @@
+------------------------------Şərt---------------------------------
+/*PLSQL Block yazın:
+Dəyişənə verilən istənilən sətri tərsinə çevirib çap etsin.
+Reverse funksiyası istifadə etmək QADAĞANDIR!
+Nümunə
+Sətir: Men PL/SQL oyrenirem
+Yeni setir: merineryo LQS/LP neM    */
+-------------------------------Giriş--------------------------------
+declare
+value varchar2(100):='Men PL/SQL oyrenirem';
+begin
+dbms_output.new_line;
+for i in 1..length(value) loop
+dbms_output.put(substr(value,-i,1));
+end loop;
+dbms_output.new_line;
+end;
+/
+---------------------------------------------------------------
