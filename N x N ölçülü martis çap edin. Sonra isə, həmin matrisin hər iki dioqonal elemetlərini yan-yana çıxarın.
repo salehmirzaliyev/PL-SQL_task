@@ -1,0 +1,36 @@
+------------------------------------------------------Task04-----------------------------------------------------
+/*PLSQL Block yazın.
+N x N ölçülü martis çap edin.
+Sonra isə, həmin matrisin hər iki dioqonal elemetlərini yan-yana çıxarın.
+Nümunə (4x4 ölçülü)
+Matris(4x4): 
+1,1  1,2  1,3  1,4  
+2,1  2,2  2,3  2,4  
+3,1  3,2  3,3  3,4  
+4,1  4,2  4,3  4,4 
+Sol dioqonal:  1,1  2,2  3,3  4,4 
+Sağ dioqonal: 1,4  2,3  3,2  4,1 */
+-----------------------
+declare
+i number;
+j number;
+begin
+--matrisin chapi
+dbms_output.put_line('matris: ');
+for i in 1..4 loop
+for j in 1..4 loop
+dbms_output.put(i||j||'  ');
+end loop;
+dbms_output.new_line;
+end loop;
+--sol diaqonal chapi
+dbms_output.new_line;
+dbms_output.put_line('sol diaqonal: ');
+for i in 1..4 loop
+for j in 1..4 loop
+if i=j then
+dbms_output.put(i||j||' ');
+end if;
+end loop;
+end loop;
+dbms_output.new_line;
