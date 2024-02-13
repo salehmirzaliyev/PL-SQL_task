@@ -1,0 +1,39 @@
+------------------------------------------------------şərt-----------------------------------------------------
+/*Dəyişən elan edirik: v_char varchar2(1)
+Dəyişənə başlanğıc qiymət (hərf, rəqəm və simvol) veririk.
+Dəyişənə daxil olunan (bir) simvolun 
+1) rəqəm
+2) hərf (Ingilis hərfi)
+    2.1)Boyuk hərf
+    2.2)Kiçik hərf
+3) digər simvol
+olduğunu output edin.
+*Regexp funksiyalari istifade etmek qadagandir. */
+------------------------------------------------------giriş-----------------------------------------------------
+declare
+value varchar2(1):='&input';
+begin
+dbms_output.put_line(value);
+if value between 'A' and 'Z' then 
+dbms_output.put_line('boyuk herf');
+elsif value between 'a' and 'z' then 
+dbms_output.put_line('kicik herf');
+elsif value between 0 and 9 then 
+dbms_output.put_line('reqem');
+------------------------bu hisseni exception-suz yazanda error cixir:  else dbms_output.put_line('diger simvol');
+end if;
+exception
+when others then dbms_output.put_line('diger simvol');
+end;
+/
+-------------------2-ci usul--burada hamisi normal isleyir-----------------------
+declare
+get_chr char(1):='&input';
+begin
+if (get_chr>='A' and get_chr<='Z') then dbms_output.put_line('Boyuk herfdir');
+elsif (get_chr>='a' and get_chr<='z') then dbms_output.put_line('Kicik herfdir');
+elsif (get_chr>='0' and get_chr<='9') then dbms_output.put_line('reqemdir');
+else dbms_output.put_line('diger simvoldur');
+end if;
+end;
+/
