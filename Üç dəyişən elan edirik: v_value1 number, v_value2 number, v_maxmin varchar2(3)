@@ -8,6 +8,25 @@ Dəyişənlərə başlanğıc qiymətlər veririk.
 declare
 v_value1 number:=40;
 v_value2 number:=10;
+v_maxmin varchar2(3):='&input';
+begin
+if v_maxmin='max' and v_value1>v_value2 then 
+dbms_output.put_line(v_value1);
+elsif v_maxmin='max' and v_value2>v_value1 then 
+dbms_output.put_line(v_value2);
+elsif v_maxmin='min' and v_value1<v_value2 then 
+dbms_output.put_line(v_value1);
+elsif v_maxmin='min' and v_value2<v_value1 then 
+dbms_output.put_line(v_value2);
+else dbms_output.put_line('sehv malumat daxil edilib');
+end if;
+end;
+/
+
+------------------------------------------------------shertde biraz deyishiklik edilerek ashagidaki taski yazmaq olar-----------------------------------------------------
+/*declare
+v_value1 number:=40;
+v_value2 number:=10;
 v_maxmin varchar2(3):=40;
 begin
 --sehv melumat
@@ -28,3 +47,4 @@ else dbms_output.put_line('butun qiymetler beraberdir!');
 end if;
 end;
 /
+*/
